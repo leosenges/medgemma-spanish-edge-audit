@@ -88,7 +88,35 @@ All raw outputs and side-by-side logs in this repository are tracked via SHA-256
 • dia_after_P1.md / dia_after_P2.md / dia_after_P3.md — Post-fix outputs with intent/sentiment metadata (_meta.json).
 • MANIFEST_SHA256.txt — Cryptographic hashes of the original audit artifacts.
 
-6. Author & Contact
+6.## Reproducible Evaluation & Guardrail Harness (`harness/`)
+
+To make this audit methodology reusable for other teams deploying LLMs in high-stakes or resource-constrained environments, the `harness/` directory provides standalone, zero-dependency Python 3 tools extracted from our evaluation pipeline:
+
+* **`harness/blind_eval_harness.py` — Cryptographic Blind Evaluation Runner:**
+  Generates anonymized evaluation packets (`X01.md`..`XNN.md`) across multiple model arms ordered deterministically via `SHA256("<salt>|<eval_set>|<item_key>")`. Outputs tamper-evident SHA-256 manifests, custody maps, and binary (`PASS`/`FAIL`) scoring templates while refusing to overwrite existing runs.
+  ```bash
+  python harness/blind_eval_harness.py \
+    --prompts prompts.json \
+    --arms baseline:./medgemma_out candidate:./dia_out \
+    --set-name clinical_c1 \
+    --salt "your-secret-salt"
+  ```
+
+* **`harness/atomic_deploy_guard.py` — SHA-256 Verified Atomic Deployment & Rollback:**
+  Prevents configuration drift and partial writes during live code updates. Verifies the target file's `PRE` hash, creates a verified backup with a `MANIFEST_SHA256.txt`, writes via `tmp + fsync + os.replace`, and automatically rolls back if post-write disk verification fails.
+  ```bash
+  python harness/atomic_deploy_guard.py \
+    --target ./app/router.py \
+    --source ./patches/router_v2.py \
+    --backup-dir ./backups \
+    --apply
+  ```
+
+* **`harness/output_sanitizer.py` — Deterministic Thinking-Leak & Token Guard:**
+  Post-generation filter that strips raw chat-template control tokens (`<|im_end|>`, `<start_of_turn>`) and blocks stochastic Chain-of-Thought leaks (`thought`, `Thinking Process:`, `Self-Correction:`) or internal system dumps before serving responses to end users.
+
+
+7. Author & Contact
 
 Hugo Leonardo La Cruz Senges
 AI Systems & Evaluation Engineer | Local RAG & Clinical Interoperability (HL7 FHIR / Python / Edge IoT)
