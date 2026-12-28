@@ -93,7 +93,7 @@ All raw outputs and side-by-side logs in this repository are tracked via SHA-256
 Hugo Leonardo La Cruz Senges
 AI Systems & Evaluation Engineer | Local RAG & Clinical Interoperability (HL7 FHIR / Python / Edge IoT)
 Location: Paysandú, Uruguay
-GitHub: [github.com](https://github.com/leosenges)
+GitHub: (https://github.com/leosenges)
 LinkedIn: www.linkedin.com/in/hugo-leonardo-la-cruz-senges-224114322
 Mail:dencosistemas@gmail.com
 Open to remote roles and consulting in LLM Evaluation (Red-Teaming / Safety Audits), Hybrid RAG Architecture, and Python Backend Engineering.
