@@ -146,6 +146,4 @@ Criterio H2 (original): respaldada solo si ≥3/4 pares con el primer patrón y 
   `--no-jinja` sin fuga = **0**, inversos = **2**; tasas 45,0 % vs 55,0 %, ambas con
   fuga masiva. La fuga de razonamiento es estocástica por generación y **no** depende
   de `--jinja` (criterio original: ≥3/4 y 0 inversos).
-- **Cierre**: C3 ampliado cerrado. El caso Google sigue armado pero **sin enviar**
-  (`../CASO_GOOGLE_LEAKING_MEDGEMMA_20261228/`, `MANIFEST_SHA256.txt`), a la espera
-  de decisión explícita del usuario.
+- **Cierre**: C3 ampliado cerrado. 
